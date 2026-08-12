@@ -1,0 +1,17 @@
+{
+  "name": "CSS | Comprehensive Software Solution",
+  "short_name": "CSS",
+  "description": "Modern, responsive technology services website for ERP, cloud, cybersecurity, and data solutions.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* small override to ensure visibility in scaffold */
+    body { background: var(--bg); color: var(--text); }
+  </style>
+</head>
+<body>
+  <main class="login-card">
+    <h1>Admin Login</h1>
+    <form method="POST" action="/admin/login">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" autocomplete="username" required>
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" autocomplete="current-password" required>
+      <button type="submit">Sign in</button>
+    </form>
+    <p class="note">Use the credentials from .env</p>
+  </main>
+  <script src="script.js" defer></script>
+</body>
+</html>

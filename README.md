@@ -1,3 +1,47 @@
+# CSS Single Template — Modernized
+
+This repository contains a static frontend served from `public/` and a modular Node.js backend under `backend/` with MySQL persistence.
+
+Quick start (local):
+
+1. Install dependencies
+
+```bash
+npm install
+```
+
+2. Create `.env` (see `.env.example`) and adjust credentials.
+
+3. Start development server
+
+```bash
+npm run dev
+# or
+npm run dev:backend
+```
+
+4. Run tests
+
+```bash
+npm test
+```
+
+Docker (dev with MySQL):
+
+```bash
+docker-compose up --build
+```
+
+Project layout:
+
+- `backend/` — Express app, routes, mailer, logger, and config
+- `public/` — static frontend (served by the backend)
+- `tests/` — Jest unit tests
+
+Next improvements:
+- Add integration tests with a test database
+- Add request validation (`express-validator`)
+- Harden production env variables and secrets
 # CSS - Comprehensive Software Solution
 
 A modern, professional website for a B2B enterprise technology services company. Built with clean HTML, CSS, and beginner-friendly JavaScript.
@@ -14,18 +58,18 @@ A modern, professional website for a B2B enterprise technology services company.
 ### ✨ User Features
 - 🌙 **Dark/Light Theme Toggle** - Switch between light and dark modes
 - 📱 **Responsive Design** - Works perfectly on desktop, tablet, and mobile
-- 📧 **Professional Contact Form** - Collect consultation requests with priority levels
+- 📧 **Professional Contact Form** - Collect consultation requests securely
 - 🚀 **Smooth Navigation** - Active page highlighting and smooth scrolling
-- ⚡ **Fast Performance** - No external dependencies, pure vanilla JavaScript
+- ⚡ **Fast Performance** - Lightweight code and responsive layout
 - 📍 **Services Showcase** - Detailed pages for ERP, Cloud, Cybersecurity, Data & AI
 
 ### 🔧 Developer Features
-- Clean, well-commented code (beginner-friendly)
-- CSS custom properties (variables) for easy theme customization
-- Mobile-first responsive approach
-- Data persistence with localStorage
-- Form validation on submission
-- IIFE pattern for scope isolation
+- Node.js backend with Express and MySQL storage
+- Secure API endpoints with rate limiting and security headers
+- Protected admin dashboard with secure session-based login
+- Clean JavaScript and CSS organization
+- Form validation and backend data persistence
+- Local environment configuration with `.env`
 
 ---
 
@@ -33,34 +77,64 @@ A modern, professional website for a B2B enterprise technology services company.
 
 ### Prerequisites
 - A modern web browser (Chrome, Firefox, Safari, Edge)
-- A code editor (VS Code recommended)
-- No build tools or npm required!
+- Node.js 18+ and npm installed
+- MySQL server installed (XAMPP or native MySQL)
 
 ### Installation
 
 1. **Clone or download the project**
    ```bash
-   # If using git
    git clone <repository-url>
-   cd project
+   cd css_single_Templete
    ```
 
-2. **Open in browser**
-   - Double-click `index.html`
-   - Or use Live Server in VS Code
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-3. **That's it!** ✅ No setup required!
+3. **Create the database**
+   - Open phpMyAdmin or MySQL CLI
+   - Run `create_tables.sql`
+   - Confirm the database name is `css_website`
+
+4. **Create environment configuration**
+   ```bash
+   cp .env.example .env
+   ```
+   - Update `DB_HOST`, `DB_USER`, `DB_PASS`, and `DB_NAME` if needed
+   - Set `SESSION_SECRET`, `ADMIN_USER`, and `ADMIN_PASS` for the admin dashboard
+
+5. **Start the backend**
+   ```bash
+   npm start
+   ```
+
+6. **Open the website**
+   - Visit `http://localhost:3000/index.html`
+   - Note: If you serve the static files via another local server (for example Apache on port 80), the frontend origin will differ from the Node backend. In that case either:
+     - Serve the frontend using the Node server (recommended), or
+     - Edit `script.js` and set `API_BASE_URL` to `http://localhost:3000/api` so the client targets the backend port explicitly.
+
+7. **View admin dashboard**
+   - Visit `http://localhost:3000/admin`
+   - Use the `ADMIN_USER` and `ADMIN_PASS` credentials from `.env`
 
 ### File Structure
 ```
-project new/
+css_single_Templete/
 ├── index.html          # Home page
 ├── services.html       # Services & solutions
 ├── about.html          # Company information
 ├── contact.html        # Contact & consultation form
 ├── styles.css          # All styling & themes
-├── script.js           # All interactivity (beginner-friendly)
-├── JS-BEGINNER-GUIDE.md    # Learn JavaScript with this project
+├── script.js           # Frontend interactivity
+├── server.js           # Node.js Express backend server
+├── db.js               # MySQL connection helper
+├── create_tables.sql   # MySQL schema for consultation requests
+├── .env.example        # Example environment configuration
+├── package.json        # Node.js dependencies and scripts
+├── .gitignore          # Ignored local files
 └── README.md           # This file
 ```
 
@@ -69,16 +143,15 @@ project new/
 ## 📖 Quick Start Guide
 
 ### For Beginners
-1. **Read** [JS-BEGINNER-GUIDE.md](./JS-BEGINNER-GUIDE.md)
-2. **Explore** `script.js` - all functions have detailed comments
-3. **Try** making small changes to see what happens
-4. **Debug** using Browser DevTools (F12)
+1. **Explore** `script.js` - all functions have detailed comments
+2. **Try** making small changes to see what happens
+3. **Debug** using Browser DevTools (F12)
 
 ### For Users
-1. Open `index.html` in your browser
+1. Open `http://localhost:3000/index.html` in your browser
 2. Click the theme toggle (🌙/☀️) to switch themes
 3. Use the "Send us an email" button to access the consultation form
-4. Fill out the form with your details - data is saved locally
+4. Fill out the form with your details - the data is saved securely to MySQL
 
 ### For Developers
 See the [Development Guide](#-development-guide) below
@@ -109,6 +182,10 @@ See the [Development Guide](#-development-guide) below
 | **services.html** | Solutions | Detailed service descriptions by industry & solution type |
 | **about.html** | Company Info | Values, team info, company mission |
 | **contact.html** | Consultation | Advanced form for collecting consultation requests |
+| **server.js** | Node backend | Express server with MySQL consultation API |
+| **db.js** | Database helper | MySQL connection pool configuration |
+| **create_tables.sql** | Database schema | MySQL setup for `consultation_requests` |
+| **.env.example** | Environment | Example Node environment config |
 
 ---
 
@@ -135,10 +212,10 @@ See the [Development Guide](#-development-guide) below
 ```javascript
 // Fill out the form with your details
 // Check "Urgent" checkbox for immediate attention
-// Data saved to browser's local storage
+// Data sent securely to the MySQL backend
 ```
 
-**Try it:** Fill the form on contact.html and check Browser DevTools → Application → Local Storage
+**Try it:** Fill the form on contact.html and submit it to save the request in the backend database.
 
 ### Active Navigation
 ```javascript
@@ -211,7 +288,30 @@ Open **Browser DevTools** (Press F12):
 
 1. **Console Tab** - See errors and debug messages
 2. **Elements Tab** - Inspect HTML structure
-3. **Application Tab** - View localStorage data
+3. **Network Tab** - Inspect API requests to `/api/consultations`
+
+### Server-side email (optional)
+
+This project can send notification emails when a consultation form is submitted. Configure SMTP settings in your `.env` file. If you do not provide SMTP settings, the server will create an Ethereal test account and print preview URLs to the server log so you can view the rendered emails in your browser.
+
+To view the preview URLs (when using the default Ethereal fallback):
+
+```bash
+tail -f /tmp/css_server.log
+# look for lines containing 'Admin email preview URL' or 'User email preview URL'
+```
+
+To send real emails, set the following in `.env`:
+
+```
+SMTP_HOST=smtp.yourprovider.com
+SMTP_PORT=587
+SMTP_USER=your_smtp_user
+SMTP_PASS=your_smtp_password
+EMAIL_FROM=no-reply@yourdomain.com
+ADMIN_EMAIL=ops@yourdomain.com
+```
+
 
 **Add debugging to your code:**
 ```javascript
@@ -223,25 +323,23 @@ console.error("Error found!");            // Print errors
 
 ## 📊 Consultation Data
 
-Form submissions are saved locally in your browser. To view submitted consultations:
+Form submissions are saved securely in the MySQL database by the backend API.
+
+To verify submissions:
 
 1. Open DevTools (F12)
-2. Go to Application tab
-3. Select Local Storage
-4. Find "consultationRequests"
-5. View the stored data
+2. Go to Network tab
+3. Submit the contact form
+4. Verify the POST request to `/api/consultations`
+5. Check the database table `consultation_requests`
 
-**Note:** This is a front-end demo. To actually send emails, you'll need to:
-- Connect to a backend API
-- Set up a mail service (SendGrid, AWS SES, etc.)
-- Add email sending logic to `script.js`
+**Note:** The current project stores consultation requests in MySQL. Email delivery is not implemented yet, but you can add an email service later.
 
 ---
 
 ## 🎓 Learning Resources
 
 ### JavaScript Learning
-- 📖 [JS-BEGINNER-GUIDE.md](./JS-BEGINNER-GUIDE.md) - Included with this project
 - 🌐 [MDN Web Docs](https://developer.mozilla.org/)
 - 🎓 [JavaScript.info](https://javascript.info/)
 
@@ -322,10 +420,9 @@ This project is provided as-is for learning and educational purposes.
 ## 🎯 Next Steps
 
 ### For Learning:
-1. Read `JS-BEGINNER-GUIDE.md`
-2. Review `script.js` comments
-3. Make small modifications
-4. Build something awesome!
+1. Review `script.js` comments
+2. Make small modifications
+3. Build something awesome!
 
 ### For Production Use:
 1. Add backend API integration
@@ -339,7 +436,6 @@ This project is provided as-is for learning and educational purposes.
 
 ## 📞 Support
 
-- **Questions about JavaScript?** Check `JS-BEGINNER-GUIDE.md`
 - **How does [feature] work?** Look for comments in `script.js`
 - **Browser errors?** Open DevTools (F12) and check Console tab
 - **Need help?** Use MDN Web Docs or JavaScript.info
@@ -354,7 +450,7 @@ This project is provided as-is for learning and educational purposes.
 - ✅ Active navigation highlighting
 - ✅ Smooth scrolling
 - ✅ Mobile menu
-- ✅ LocalStorage data persistence
+- ✅ Database-backed data persistence
 - ✅ Form validation
 - ✅ Beginner-friendly code
 - ✅ Extensive comments and documentation

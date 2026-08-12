@@ -1,0 +1,2 @@
+{"level":"info","message":"::ffff:127.0.0.1 - - [12/Aug/2026:21:42:40 +0000] \"POST /api/consultations HTTP/1.1\" 200 72 \"-\" \"node\"","service":"css-backend","timestamp":"2026-08-12T21:42:40.921Z"}
+{"level":"info","message":"::ffff:127.0.0.1 - - [12/Aug/2026:21:42:41 +0000] \"POST /api/consultations HTTP/1.1\" 400 146 \"-\" \"node\"","service":"css-backend","timestamp":"2026-08-12T21:42:41.160Z"}
