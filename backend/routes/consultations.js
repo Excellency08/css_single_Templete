@@ -3,7 +3,7 @@ const router = express.Router();
 const db = require('../db');
 const { cleanField } = require('../utils');
 const mailer = require('../mailer');
-const { validateConsultation } = require('../validator');
+const { body, validationResult } = require('express-validator');
 
 function ensureAdmin(req, res, next) {
   if (req.session && req.session.isAdmin) return next();
@@ -20,7 +20,25 @@ router.get('/', ensureAdmin, async (req, res) => {
   }
 });
 
-router.post('/', validateConsultation, async (req, res) => {
+router.post(
+  '/',
+  [
+    body('name').isString().trim().isLength({ min: 1, max: 255 }),
+    body('email').isEmail().normalizeEmail().isLength({ max: 255 }),
+    body('company').optional().trim().isLength({ max: 255 }),
+    body('phone').optional().trim().isLength({ max: 100 }),
+    body('industry').optional().trim().isLength({ max: 100 }),
+    body('topic').optional().trim().isLength({ max: 100 }),
+    body('timeline').optional().trim().isLength({ max: 100 }),
+    body('employees').optional().trim().isLength({ max: 50 }),
+    body('message').isString().trim().isLength({ min: 1, max: 2000 }),
+    body('urgent').optional().isIn(['yes', 'no', 'true', 'false', 0, 1, '0', '1']),
+  ],
+  async (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).json({ error: true, message: 'Validation failed', details: errors.array() });
+    }
 
     const data = req.body || {};
     const email = cleanField(data.email, 255);

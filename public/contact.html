@@ -1,35 +1,174 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Contact — CSS</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Contact CSS to discuss ERP, cloud, security, and data projects.">
+  <meta name="theme-color" content="#0b1220">
+  <title>Contact | CSS</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="container content">
-    <h1>Contact Us</h1>
-    <p>Send a message and we'll follow up within 2 business days.</p>
-    <form id="consultationForm" class="form" method="post">
-      <label for="name">Full name</label>
-      <input id="name" name="name" required>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Comprehensive Softwere Solution home">
+        <span class="brand-mark">CSS</span>
+        <span class="brand-name">Comprehensive Softwere Solution</span>
+      </a>
 
-      <label for="email">Email</label>
-      <input id="email" name="email" type="email" required>
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="services.html">Services</a>
+        <a class="nav-link" href="about.html">About</a>
+        <a class="nav-link active" href="contact.html">Contact</a>
+      </nav>
 
-      <label for="phone">Phone</label>
-      <input id="phone" name="phone">
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme">☀</button>
+        <a class="btn btn-primary" href="contact.html">Send us an email</a>
+        <button class="burger" type="button" data-mobile-toggle aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
 
-      <label for="company">Company</label>
-      <input id="company" name="company">
+    <div class="mobile-nav" data-mobile-nav>
+      <div class="mobile-nav-inner">
+        <a class="mobile-link" href="index.html">Home</a>
+        <a class="mobile-link" href="services.html">Services</a>
+        <a class="mobile-link" href="about.html">About</a>
+        <a class="mobile-link" href="contact.html">Contact</a>
+        <div class="mobile-cta">
+          <a class="btn btn-primary" href="contact.html">Send us an email</a>
+        </div>
+      </div>
+    </div>
+  </header>
 
-      <label for="message">Message</label>
-      <textarea id="message" name="message" rows="6" required></textarea>
+  <main class="page-shell">
+    <section class="page-hero">
+      <div class="container contact-header">
+        <p class="kicker">Contact</p>
+        <h1>Let's plan your next upgrade</h1>
+        <p>Tell us what you need and we'll respond with a practical proposal.</p>
+      </div>
+    </section>
 
-      <button id="submitBtn" type="submit" class="btn btn-primary">Send</button>
-    </form>
-    <div id="formResponse" role="status" aria-live="polite"></div>
+    <section class="section">
+      <div class="container contact-layout">
+        <div class="contact-card">
+          <h3>How to reach us</h3>
+          <p class="lead">Use the form or contact details below. We typically respond within one business day.</p>
+          <ul class="contact-list">
+            <li><span class="contact-bullet"></span><span>Phone: +234 810 931 5440</span></li>
+            <li><span class="contact-bullet"></span><span>Email: info@css.com</span></li>
+            <li><span class="contact-bullet"></span><span>Hours: 10:00 — 17:00</span></li>
+            <li><span class="contact-bullet"></span><span>Region: Nigeria, Kaduna</span></li>
+          </ul>
+        </div>
+
+        <div class="form-card">
+          <form id="consultationForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Full name *</label>
+                <input id="name" name="name" type="text" required>
+              </div>
+              <div class="field">
+                <label for="email">Email *</label>
+                <input id="email" name="email" type="email" required>
+              </div>
+              <div class="field">
+                <label for="company">Company name *</label>
+                <input id="company" name="company" type="text" required>
+              </div>
+              <div class="field">
+                <label for="phone">Phone *</label>
+                <input id="phone" name="phone" type="tel" required>
+              </div>
+              <div class="field">
+                <label for="industry">Industry *</label>
+                <select id="industry" name="industry" required>
+                  <option value="">Choose your industry</option>
+                  <option>Retail</option>
+                  <option>Manufacturing</option>
+                  <option>Logistics</option>
+                  <option>Healthcare</option>
+                  <option>Education</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="teamSize">Organization size *</label>
+                <select id="teamSize" name="teamSize" required>
+                  <option value="">Number of emp</option>
+                  <option>1-10</option>
+                  <option>11-50</option>
+                  <option>51-200</option>
+                  <option>201-500</option>
+                  <option>500+</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="timeline">Timeline for consultation *</label>
+                <select id="timeline" name="timeline" required>
+                  <option value="">Select timeframe</option>
+                  <option>Immediately</option>
+                  <option>Within 30 days</option>
+                  <option>Within 60 days</option>
+                  <option>Within 3 months</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="message">Tell us more about your needs *</label>
+                <textarea id="message" name="message" required></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Request Consultation</button>
+            </div>
+            <p id="formResponse" class="note" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="footer-note">Enterprise technology solutions for modern teams.</p>
+      </div>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <p class="footer-title">Company</p>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-title">Solutions</p>
+          <a href="services.html#solution-erp">ERP</a>
+          <a href="services.html#solution-cloud">Cloud</a>
+          <a href="services.html#solution-cyber">Cybersecurity</a>
+          <a href="services.html#solution-data">Data &amp; AI</a>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-title">Get started</p>
+          <a class="footer-cta" href="contact.html">Send us an email</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span data-year></span> Comprehensive Softwere Solution. All rights reserved.</p>
+    </div>
+  </footer>
+
   <script src="script.js" defer></script>
 </body>
 </html>

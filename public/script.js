@@ -1,30 +1,75 @@
-// Lightweight page script for public/ pages. Re-uses main script logic when loaded.
 document.addEventListener('DOMContentLoaded', () => {
-  // If the main script is available in parent scope, nothing to do.
-  if (window.API) return;
-  // Minimal interactions: set year and hook contact form
-  document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
+  const root = document.documentElement;
+  const savedTheme = localStorage.getItem('css-theme') || 'light';
+  const toggleButtons = document.querySelectorAll('[data-theme-toggle]');
+
+  const updateTheme = (theme) => {
+    root.setAttribute('data-theme', theme);
+    toggleButtons.forEach((button) => {
+      button.textContent = theme === 'dark' ? '☀' : '🌙';
+      button.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+      button.title = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+    });
+    localStorage.setItem('css-theme', theme);
+  };
+
+  updateTheme(savedTheme);
+
+  toggleButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const nextTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      updateTheme(nextTheme);
+    });
+  });
+
+  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.nav-link, .mobile-link').forEach((link) => {
+    const href = link.getAttribute('href');
+    if (href === currentPage) {
+      link.classList.add('active');
+    }
+  });
+
+  const burger = document.querySelector('[data-mobile-toggle]');
+  const mobileNav = document.querySelector('[data-mobile-nav]');
+  if (burger && mobileNav) {
+    burger.addEventListener('click', () => {
+      const isOpen = mobileNav.classList.toggle('is-open');
+      burger.setAttribute('aria-expanded', String(isOpen));
+    });
+  }
+
+  document.querySelectorAll('[data-year]').forEach((el) => {
+    el.textContent = new Date().getFullYear();
+  });
 
   const form = document.getElementById('consultationForm');
   if (form) {
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const data = Object.fromEntries(new FormData(form).entries());
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const status = document.getElementById('formResponse');
+      const submitButton = form.querySelector('button[type="submit"]');
+      if (submitButton) submitButton.disabled = true;
+
+      const payload = Object.fromEntries(new FormData(form).entries());
+
       try {
-        const res = await fetch((location.origin.includes('localhost')? 'http://localhost:3000' : '') + '/api/consultations', {
+        const response = await fetch((location.origin.includes('localhost') ? 'http://localhost:3000' : '') + '/api/consultations', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data)
+          body: JSON.stringify(payload)
         });
-        const json = await res.json();
-        document.getElementById('formResponse').textContent = json?.message || 'Request sent';
+
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || 'Request failed');
+
+        if (status) status.textContent = data.message || 'Request sent successfully.';
         form.reset();
-      } catch (err) {
-        document.getElementById('formResponse').textContent = 'Error sending request';
+      } catch (error) {
+        if (status) status.textContent = error.message || 'Unable to send request right now.';
+      } finally {
+        if (submitButton) submitButton.disabled = false;
       }
     });
   }
 });
-// Public script forwards to the root `script.js` during refactor.
-// Keep this file minimal to preserve existing references.
-@import url('../script.js');

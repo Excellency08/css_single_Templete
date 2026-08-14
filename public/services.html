@@ -1,31 +1,172 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Services — CSS</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Explore CSS services across ERP, cloud infrastructure, cybersecurity, and data analytics.">
+  <meta name="theme-color" content="#0b1220">
+  <title>Services | CSS</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="container content">
-    <h1>Services</h1>
-    <section id="solution-erp">
-      <h2>ERP Solutions</h2>
-      <p>Implementation, configuration and training.</p>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Comprehensive Softwere Solution home">
+        <span class="brand-mark">CSS</span>
+        <span class="brand-name">Comprehensive Softwere Solution</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link active" href="services.html">Services</a>
+        <a class="nav-link" href="about.html">About</a>
+        <a class="nav-link" href="contact.html">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme">☀</button>
+        <a class="btn btn-primary" href="contact.html">Send us an email</a>
+        <button class="burger" type="button" data-mobile-toggle aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" data-mobile-nav>
+      <div class="mobile-nav-inner">
+        <a class="mobile-link" href="index.html">Home</a>
+        <a class="mobile-link" href="services.html">Services</a>
+        <a class="mobile-link" href="about.html">About</a>
+        <a class="mobile-link" href="contact.html">Contact</a>
+        <div class="mobile-cta">
+          <a class="btn btn-primary" href="contact.html">Send us an email</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="page-hero">
+      <div class="container page-header">
+        <p class="kicker">Services</p>
+        <h1>Solutions that modernize operations</h1>
+        <p>Choose an ERP-first approach backed by cloud, security, and analytics.</p>
+      </div>
     </section>
-    <section id="solution-cloud">
-      <h2>Cloud & Infra</h2>
-      <p>Migration, hosting and managed services.</p>
+
+    <section class="section">
+      <div class="container service-list">
+        <article class="service-row" id="solution-erp">
+          <div>
+            <h3>ERP solutions</h3>
+            <p>Implement, customize, and scale ERP workflows your teams can adopt quickly. We support discovery, configuration, integrations, training, and post-launch support with clear documentation and change management.</p>
+          </div>
+          <aside class="service-panel">
+            <p class="service-panel-title">Typical outcomes</p>
+            <ul>
+              <li>Automated approvals and procurement</li>
+              <li>Inventory and financial visibility</li>
+              <li>Standardized processes across teams</li>
+              <li>Reporting you can trust</li>
+            </ul>
+          </aside>
+        </article>
+
+        <article class="service-row" id="solution-cloud">
+          <div>
+            <h3>Cloud &amp; infrastructure</h3>
+            <p>Secure, scalable infrastructure for apps, data, and business systems. We deliver cloud migration, network foundations, identity setup, and ongoing managed services to keep systems stable.</p>
+          </div>
+          <aside class="service-panel">
+            <p class="service-panel-title">Included services</p>
+            <ul>
+              <li>Cloud migration planning</li>
+              <li>Network and connectivity</li>
+              <li>Backups and disaster recovery</li>
+              <li>Monitoring and optimization</li>
+            </ul>
+          </aside>
+        </article>
+
+        <article class="service-row" id="solution-cyber">
+          <div>
+            <h3>Cybersecurity</h3>
+            <p>Protect critical systems with practical controls and continuous visibility. We help teams reduce risk with assessments, hardening, policies, and security monitoring that fits your environment.</p>
+          </div>
+          <aside class="service-panel">
+            <p class="service-panel-title">Security focus areas</p>
+            <ul>
+              <li>Risk assessment and roadmap</li>
+              <li>Access controls and identity</li>
+              <li>Endpoint and email protection</li>
+              <li>Compliance support</li>
+            </ul>
+          </aside>
+        </article>
+
+        <article class="service-row" id="solution-data">
+          <div>
+            <h3>Data &amp; AI</h3>
+            <p>Turn business data into dashboards and forecasting you can act on. From business intelligence to predictive modeling, we build analytics pipelines that help leaders make faster decisions.</p>
+          </div>
+          <aside class="service-panel">
+            <p class="service-panel-title">Common use cases</p>
+            <ul>
+              <li>Sales and finance dashboards</li>
+              <li>Operational performance tracking</li>
+              <li>Customer segmentation</li>
+              <li>Forecasting and anomaly detection</li>
+            </ul>
+          </aside>
+        </article>
+      </div>
     </section>
-    <section id="solution-cyber">
-      <h2>Cybersecurity</h2>
-      <p>Assessment, controls and monitoring.</p>
-    </section>
-    <section id="solution-data">
-      <h2>Data & AI</h2>
-      <p>Dashboards and analytics services.</p>
+
+    <section class="cta-band">
+      <div class="container cta-inner">
+        <div>
+          <h2>Not sure what you need?</h2>
+          <p>We'll help you choose the fastest path with the lowest risk.</p>
+        </div>
+        <a class="btn btn-primary" href="contact.html">Talk to an expert</a>
+      </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="footer-note">Enterprise technology solutions for modern teams.</p>
+      </div>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <p class="footer-title">Company</p>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-title">Solutions</p>
+          <a href="#solution-erp">ERP</a>
+          <a href="#solution-cloud">Cloud</a>
+          <a href="#solution-cyber">Cybersecurity</a>
+          <a href="#solution-data">Data &amp; AI</a>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-title">Get started</p>
+          <a class="footer-cta" href="contact.html">Send us an email</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span data-year></span> Comprehensive Softwere Solution. All rights reserved.</p>
+    </div>
+  </footer>
+
   <script src="script.js" defer></script>
 </body>
 </html>
