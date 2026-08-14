@@ -40,10 +40,10 @@ app.use(session({ secret: config.sessionSecret, resave: false, saveUninitialized
 
 // Block access to sensitive root files if requested
 const blockedFiles = new Set(['server.js', 'package.json', 'package-lock.json', 'db.js', '.env', '.gitignore', 'create_tables.sql', 'README.md']);
-app.use((req, res, next) => { const fileName = path.basename(req.path); if (blockedFiles.has(fileName)) return res.sendStatus(403); next(); });
+app.use((req, res, _next) => { const fileName = path.basename(req.path); if (blockedFiles.has(fileName)) return res.sendStatus(403); _next(); });
 
 // error handler
-app.use((err, req, res, next) => {
+app.use((err, req, res, _next) => {
 	logger.error('Unhandled error: %O', err);
 	res.status(err.status || 500).json({ error: true, message: err.message || 'Internal Server Error' });
 });
